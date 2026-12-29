@@ -1,0 +1,27 @@
+{
+ "mode": "hi",
+ "objek": 603,
+ "segi_tiga": 374744,
+ "segi_tiga_unik": 151954,
+ "pelanggaran": 2340,
+ "ikut_kumpulan": {
+  "Jeti": 77388,
+  "Bumbung_Jeti": 4764,
+  "Terminal": 8198,
+  "Bumbung_Terminal": 9996,
+  "Fasad": 6872,
+  "Dalaman": 20128,
+  "Tapak": 17880,
+  "Jejambat": 5920,
+  "Parkir": 2788,
+  "RORO": 2724,
+  "Bangunan_Sokongan": 1446,
+  "Kapal": 8592,
+  "Kenderaan": 56548,
+  "Pokok": 58240,
+  "Bakau": 91140,
+  "Lampu_Jalan": 2120,
+  "Pelanggaran": 2340
+ },
+ "bahan": 31
+}

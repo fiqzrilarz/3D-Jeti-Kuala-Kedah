@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<title>3D Jeti Kuala Kedah</title>
+<meta name="description" content="Model 3D interaktif Terminal Feri Kuala Kedah versi baharu (bumbung emas, jeti kepala T, parkir bertingkat). Pusing, zum dan berjalan di dalam model, tukar masa dan pasang surut, buka bumbung, ukur jarak, dan lihat bahagian mana berdasarkan foto, lukisan atau anggaran. Aset GLB untuk game boleh dimuat turun. Seperti pemapar model 3D atau lawatan maya.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#10231f);--ink:light-dark(#14302a,#f2efe2);--sub:light-dark(#51665f,#a9bdb4);--line:light-dark(#d9ddd0,#2b443d);--gold:#d99a1f;--on:#1b1503;--foto:#1f9d5b;--lukisan:#2f74d0;--anggaran:#e0701f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#a9c6d6;color:var(--ink);font:16px/1.5 Archivo,"Segoe UI",Arial,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;background:var(--bg);padding:0 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+button:hover{background:light-dark(#f3ecd6,#1b3831)}
+button[aria-pressed=true]{background:var(--gold);color:var(--on);font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{position:fixed;left:16px;right:16px;top:14px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+header>*{pointer-events:auto}
+header div{margin-right:auto;pointer-events:none;color:#fff;text-shadow:0 1px 14px #06201acc,0 1px 3px #06201a99}
+h1{font-size:clamp(24px,3.6vw,38px);line-height:1.05;margin:0;font-weight:700;font-stretch:108%}
+header p{margin:4px 0 0;font-size:15px;font-weight:500;max-width:34ch}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));overflow-x:auto;scrollbar-width:none}
+nav button{flex:none}
+nav i{flex:none;width:1px;margin:8px 6px;background:#ffffff99}
+aside{position:fixed;right:16px;top:70px;width:min(340px,calc(100vw - 32px));max-height:calc(100% - 156px);overflow:auto;background:var(--bg);border-radius:12px;padding:16px 18px 18px;display:none}
+aside.open{display:block}
+aside h2{font-size:18px;line-height:1.2;margin:0 0 8px}aside h2:not(:first-child){margin-top:20px}
+aside p{margin:0 0 10px;font-size:15px}
+label.r{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid var(--line);cursor:pointer}
+label.r span{flex:1}label.r small{color:var(--sub);font-size:13px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);margin:0}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--line);border-radius:10px;padding:4px}
+.seg button{padding:0 6px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0 12px;font-size:15px}dt,dd{padding:6px 0;margin:0;border-top:1px solid var(--line)}dd{text-align:right;font-weight:600}
+.k{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+ul{padding-left:18px;margin:0;font-size:15px}li{margin:4px 0}
+#info{position:fixed;left:16px;bottom:84px;width:min(330px,calc(100vw - 32px));background:var(--bg);border-radius:12px;padding:14px 16px;display:none}
+#info b{display:block;line-height:1.25;padding-right:34px}#info p{margin:6px 0 0;font-size:14px;color:var(--sub)}#info code{font-size:13px;overflow-wrap:anywhere}
+#info button{position:absolute;right:4px;top:4px;padding:0 12px;background:none}
+#hint{position:fixed;left:50%;top:92px;transform:translateX(-50%);background:var(--bg);border-radius:10px;padding:10px 16px;font-size:15px;display:none;text-align:center;max-width:calc(100vw - 32px)}
+#stick{position:fixed;left:24px;bottom:92px;width:120px;height:120px;border-radius:50%;background:#ffffff44;border:2px solid #ffffffaa;display:none;touch-action:none}
+#stick i{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#fff}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:linear-gradient(#7fb0cb,#e9d9ae);color:#14302a;padding:24px;font-weight:600}
+#load div{height:8px;width:min(320px,80vw);background:#ffffff88;border-radius:4px;overflow:hidden}#load div i{display:block;height:100%;width:0;background:#b97b0c}
+#tag{position:fixed;transform:translate(-50%,-140%);background:var(--gold);color:var(--on);font-weight:700;padding:3px 10px;border-radius:6px;display:none;pointer-events:none}
+@media(max-width:600px){header p{display:none}header button{padding:0 11px}aside{top:auto;bottom:76px;max-height:60%}#info{bottom:80px}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Model 3D jeti"></canvas>
+<header><div><h1>3D Jeti Kuala Kedah</h1><p>Terminal feri baharu, siap dijangka 2027. Klik mana-mana bahagian untuk butirannya.</p></div>
+<button id="bView" aria-pressed="false">Paparan</button><button id="bStudy" aria-pressed="false">Kajian</button></header>
+<aside id="pView">
+<h2>Masa</h2><div class="seg" id="time"><button data-t="siang">Siang</button><button data-t="senja">Senja</button><button data-t="malam">Malam</button></div>
+<h2>Pasang surut</h2><input type="range" id="tide" min="-3.7" max="-0.9" step="0.05" value="-2.7" aria-label="Aras air"><p id="tideT"></p>
+<h2>Lapisan</h2><div id="layers"></div>
+<h2>Semakan model</h2><label class="r"><span>Warna ikut sumber rujukan</span><input type="checkbox" id="ev"></label><label class="r"><span>Rangka wayar</span><input type="checkbox" id="wire"></label><label class="r"><span>Mesh pelanggaran</span><input type="checkbox" id="colv"></label>
+</aside>
+<aside id="pStudy">
+<h2>Apa yang ditiru</h2>
+<p>Versi baharu yang sedang dibina (bermula 2024), bukan bangunan lama yang sudah dirobohkan. Tapak diukur dari imej satelit, bentuk dari lukisan rasmi projek, dan struktur dari foto tapak akhir 2026.</p>
+<dl><dt>Kepala jeti</dt><dd>110 × 19 m</dd><dt>Tempat berlabuh</dt><dd>3 feri serentak</dd><dt>Bumbung emas atas</dt><dd>115 × 49 m</dd><dt>Puncak bumbung</dt><dd>+19.6 m</dd><dt>Aras pelepasan</dt><dd>+6.0 m</dd><dt>Hujung kanopi melayang</dt><dd>sekitar +18.5 m</dd><dt>Parkir bertingkat</dt><dd>33 × 82 m</dd></dl>
+<h2>Sejauh mana tepat</h2>
+<p><span class="k" style="background:var(--foto)"></span><b>Foto</b>: kelihatan dalam foto tapak. Kekuda melengkung, tiang bulat, eskalator, tebing cerucuk, anjung sungai.</p>
+<p><span class="k" style="background:var(--lukisan)"></span><b>Lukisan</b>: ikut lukisan rasmi. Bumbung emas, jejambat, parkir, RORO, lanskap.</p>
+<p><span class="k" style="background:var(--anggaran)"></span><b>Anggaran</b>: tiada rujukan awam. Susun atur dalaman, papan nama, perabot, tangga pendaratan.</p>
+<p>Pelan jurutera tidak diterbitkan, jadi anggap ukuran utama boleh lari beberapa meter dan ketinggian sekitar satu meter atau lebih.</p>
+<h2>Sumber</h2>
+<ul><li><a href="https://www.openstreetmap.org/node/1756913499">OpenStreetMap: tapak jeti</a></li><li><a href="https://livingatlas.arcgis.com/wayback/">Esri World Imagery Wayback, 2024 dan 2026</a></li><li><a href="https://www.utusan.com.my/nasional/2023/05/jeti-kuala-kedah-usang-akan-dinaik-taraf/">Utusan: lukisan projek</a></li><li><a href="https://bernama.com/bm/am/news.php?id=2628830">BERNAMA: foto tapak, 2 Nov 2026</a></li><li><a href="https://www.sinarharian.com.my/article/802962/edisi/utara/terminal-baharu-jeti-kuala-kedah-mampu-tampung-3000-penumpang-tiga-feri-berlabuh-serentak">Sinar Harian: kanopi dan eskalator</a></li><li><a href="https://www.utusan.com.my/nasional/2026/11/pemanjangan-jeti-kuala-kedah-libat-kos-tinggi-anthony/">Utusan: pelan tapak</a></li><li><a href="https://www.upda.my/2026/12/terminal-feri-kuala-kedah-siap.html">UPDA: foto udara, Dis 2026</a></li></ul>
+<div id="dl"><h2>Muat turun aset</h2><ul><li><a href="export/JetiKualaKedah_LOD0.glb" download>LOD0 GLB, butiran penuh</a></li><li><a href="export/JetiKualaKedah_LOD0.fbx" download>LOD0 FBX, Unreal dan Unity</a></li><li><a href="export/JetiKualaKedah_LOD1.glb" download>LOD1 GLB, ringan</a></li><li><a href="export/JetiKualaKedah_COL.glb" download>Mesh pelanggaran</a></li><li><a href="export/JetiKualaKedah.blend" download>Fail Blender</a></li></ul></div>
+</aside>
+<div id="hint"></div><div id="info"><b id="iT"></b><button id="iX" aria-label="Tutup">✕</button><p id="iB"></p><p id="iD"></p><p><code id="iN"></code></p></div>
+<div id="tag"></div><div id="stick"><i></i></div>
+<nav id="nav"></nav>
+<div id="load"><span id="lt">Memuatkan model jeti</span><div><i id="lb"></i></div></div>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="app.js"></script>
+</body></html>
